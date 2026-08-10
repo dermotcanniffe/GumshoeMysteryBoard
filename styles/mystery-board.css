@@ -34,47 +34,54 @@
 /* -------------------------------------------- */
 
 .mystery-board-container.theme-corkboard {
-  background: url("../assets/corkboard-texture.jpg") center / cover;
+  background: url("../assets/corkboard-texture.jpg") repeat;
+  background-size: 512px 512px;
 }
 
 .mystery-board-container.theme-chalkboard {
+  background: linear-gradient(160deg, #2c3e2c 0%, #1a2a1a 50%, #0d1a0d 100%);
+  background-color: #1e2d1e;
+}
+
+.mystery-board-container.theme-chalkboard-dirty {
   background:
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 29px,
-      rgba(255, 255, 255, 0.03) 29px,
-      rgba(255, 255, 255, 0.03) 30px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 29px,
-      rgba(255, 255, 255, 0.03) 29px,
-      rgba(255, 255, 255, 0.03) 30px
-    ),
+    radial-gradient(ellipse at 20% 80%, rgba(255, 255, 255, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 75% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 10% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 35%),
+    radial-gradient(ellipse at 85% 70%, rgba(255, 255, 255, 0.06) 0%, transparent 45%),
+    radial-gradient(ellipse at 40% 10%, rgba(255, 255, 255, 0.03) 0%, transparent 30%),
     linear-gradient(160deg, #2c3e2c 0%, #1a2a1a 50%, #0d1a0d 100%);
   background-color: #1e2d1e;
 }
 
 .mystery-board-container.theme-whiteboard {
+  background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+  background-color: #f0f2f5;
+}
+
+.mystery-board-container.theme-whiteboard-dirty {
   background:
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 39px,
-      rgba(200, 210, 220, 0.3) 39px,
-      rgba(200, 210, 220, 0.3) 40px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 39px,
-      rgba(200, 210, 220, 0.3) 39px,
-      rgba(200, 210, 220, 0.3) 40px
-    ),
     linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
   background-color: #f0f2f5;
+  position: relative;
+}
+
+.mystery-board-container.theme-whiteboard-dirty::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120px 40px at 15% 25%, rgba(30, 100, 200, 0.07) 0%, transparent 100%),
+    radial-gradient(ellipse 80px 60px at 70% 15%, rgba(200, 30, 30, 0.06) 0%, transparent 100%),
+    radial-gradient(ellipse 150px 30px at 45% 70%, rgba(30, 30, 30, 0.05) 0%, transparent 100%),
+    radial-gradient(ellipse 60px 80px at 80% 60%, rgba(30, 140, 50, 0.06) 0%, transparent 100%),
+    radial-gradient(ellipse 100px 50px at 25% 80%, rgba(30, 100, 200, 0.05) 0%, transparent 100%),
+    radial-gradient(ellipse 90px 35px at 60% 40%, rgba(200, 30, 30, 0.04) 0%, transparent 100%),
+    radial-gradient(ellipse 70px 45px at 35% 45%, rgba(30, 140, 50, 0.05) 0%, transparent 100%),
+    radial-gradient(ellipse 110px 25px at 90% 85%, rgba(30, 30, 30, 0.06) 0%, transparent 100%);
 }
 
 /* -------------------------------------------- */
@@ -490,24 +497,28 @@
 /*  Theme-specific node overrides               */
 /* -------------------------------------------- */
 
-/* Chalkboard theme: lighter text for readability */
-.theme-chalkboard .mystery-node.style-sticky-note {
+/* Chalkboard themes: lighter text for readability */
+.theme-chalkboard .mystery-node.style-sticky-note,
+.theme-chalkboard-dirty .mystery-node.style-sticky-note {
   background: linear-gradient(135deg, rgba(255, 249, 196, 0.9) 0%, rgba(255, 245, 157, 0.9) 100%);
 }
 
-.theme-chalkboard .node-tag {
+.theme-chalkboard .node-tag,
+.theme-chalkboard-dirty .node-tag {
   background: rgba(255, 255, 255, 0.15);
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* Whiteboard theme: subtle adjustments */
-.theme-whiteboard .mystery-node.style-sticky-note {
+/* Whiteboard themes: subtle adjustments */
+.theme-whiteboard .mystery-node.style-sticky-note,
+.theme-whiteboard-dirty .mystery-node.style-sticky-note {
   box-shadow:
     1px 2px 4px rgba(0, 0, 0, 0.1),
     inset 0 -2px 4px rgba(0, 0, 0, 0.03);
 }
 
-.theme-whiteboard .mystery-board-toolbar {
+.theme-whiteboard .mystery-board-toolbar,
+.theme-whiteboard-dirty .mystery-board-toolbar {
   background: rgba(33, 37, 41, 0.85);
 }
 

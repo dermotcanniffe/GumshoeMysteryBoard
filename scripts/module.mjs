@@ -137,7 +137,9 @@ function _registerSettings() {
     choices: {
       corkboard: game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Settings.BoardTheme.Choices.corkboard"),
       chalkboard: game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Settings.BoardTheme.Choices.chalkboard"),
-      whiteboard: game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Settings.BoardTheme.Choices.whiteboard")
+      "chalkboard-dirty": game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Settings.BoardTheme.Choices.chalkboard-dirty"),
+      whiteboard: game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Settings.BoardTheme.Choices.whiteboard"),
+      "whiteboard-dirty": game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Settings.BoardTheme.Choices.whiteboard-dirty")
     },
     default: "corkboard"
   });

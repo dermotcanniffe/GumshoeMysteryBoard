@@ -28,8 +28,10 @@
         "Hint": "Visual background theme for the mystery board.",
         "Choices": {
           "corkboard": "Corkboard",
-          "chalkboard": "Chalkboard",
-          "whiteboard": "Whiteboard"
+          "chalkboard": "Chalkboard (Clean)",
+          "chalkboard-dirty": "Chalkboard (Used)",
+          "whiteboard": "Whiteboard (Clean)",
+          "whiteboard-dirty": "Whiteboard (Used)"
         }
       }
     },
