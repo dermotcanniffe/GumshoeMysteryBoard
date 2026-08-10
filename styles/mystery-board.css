@@ -420,6 +420,35 @@
 }
 
 /* -------------------------------------------- */
+/*  Edge Midpoint Markers                       */
+/* -------------------------------------------- */
+
+#mystery-board-edge-markers {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.edge-marker {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  pointer-events: all;
+  transition: background 0.15s, transform 0.15s, border-color 0.15s;
+}
+
+.edge-marker:hover {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(255, 255, 255, 0.8);
+  transform: scale(1.4);
+}
+
+/* -------------------------------------------- */
 /*  Context Menu                                */
 /* -------------------------------------------- */
 

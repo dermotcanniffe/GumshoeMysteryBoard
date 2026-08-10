@@ -479,18 +479,22 @@ export class MysteryBoardApp extends HandlebarsApplicationMixin(ApplicationV2) {
     menu.style.left = `${e.clientX}px`;
     menu.style.top = `${e.clientY}px`;
 
-    const items = [
-      {
+    const items = [];
+
+    // Only show pin/unpin when force layout is active
+    if (game.settings.get(MODULE_ID, "enableForceLayout")) {
+      items.push({
         label: node.isPinned ? "Unpin Node" : "Pin Node",
         icon: node.isPinned ? "fas fa-thumbtack" : "fas fa-map-pin",
         action: () => this.#togglePin(nodeId)
-      },
-      {
-        label: "Remove from Board",
-        icon: "fas fa-trash",
-        action: () => this.#removeNode(nodeId)
-      }
-    ];
+      });
+    }
+
+    items.push({
+      label: "Remove from Board",
+      icon: "fas fa-trash",
+      action: () => this.#removeNode(nodeId)
+    });
 
     if (game.settings.get(MODULE_ID, "boardMode") === "private") {
       items.push({
@@ -809,6 +813,131 @@ export class MysteryBoardApp extends HandlebarsApplicationMixin(ApplicationV2) {
         ? { source: this.#nodes.get(this.#edgeDrawSource), cursor: this.#edgeDrawCursor }
         : null
     });
+
+    // Update edge midpoint markers
+    this.#updateEdgeMarkers(EdgeRegistry.getAll());
+  }
+
+  /* -------------------------------------------- */
+  /*  Edge Midpoint Markers                       */
+  /* -------------------------------------------- */
+
+  /**
+   * Create or update small clickable markers at the midpoint of each edge.
+   * @param {EdgeData[]} edges
+   */
+  #updateEdgeMarkers(edges) {
+    let markerLayer = this.element?.querySelector("#mystery-board-edge-markers");
+    if (!markerLayer) {
+      markerLayer = document.createElement("div");
+      markerLayer.id = "mystery-board-edge-markers";
+      this.element?.querySelector(".mystery-board-container")?.appendChild(markerLayer);
+    }
+
+    // Build a set of current edge IDs
+    const activeIds = new Set(edges.map((e) => e.id));
+
+    // Remove stale markers
+    for (const existing of markerLayer.querySelectorAll(".edge-marker")) {
+      if (!activeIds.has(existing.dataset.edgeId)) {
+        existing.remove();
+      }
+    }
+
+    // Create or update markers
+    for (const edge of edges) {
+      const sourceNode = this.#nodes.get(edge.source);
+      const targetNode = this.#nodes.get(edge.target);
+      if (!sourceNode || !targetNode) continue;
+
+      const sx = sourceNode.x + 75;
+      const sy = sourceNode.y + 30;
+      const tx = targetNode.x + 75;
+      const ty = targetNode.y + 30;
+      const midX = (sx + tx) / 2;
+      const midY = (sy + ty) / 2;
+
+      let marker = markerLayer.querySelector(`[data-edge-id="${edge.id}"]`);
+      if (!marker) {
+        marker = document.createElement("div");
+        marker.classList.add("edge-marker");
+        marker.dataset.edgeId = edge.id;
+        marker.title = edge.label || "Connection";
+        marker.addEventListener("click", (e) => {
+          e.stopPropagation();
+          this.#showEdgeContextMenuAt(edge, e.clientX, e.clientY);
+        });
+        marker.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          this.#showEdgeContextMenuAt(edge, e.clientX, e.clientY);
+        });
+        markerLayer.appendChild(marker);
+      }
+
+      marker.style.left = `${midX - 8}px`;
+      marker.style.top = `${midY - 8}px`;
+      marker.title = edge.label || "Connection";
+    }
+  }
+
+  /**
+   * Show the edge edit/delete context menu at a given position.
+   * @param {EdgeData} edge
+   * @param {number} x
+   * @param {number} y
+   */
+  #showEdgeContextMenuAt(edge, x, y) {
+    // Remove any existing context menu
+    this.element?.querySelector(".mystery-context-menu")?.remove();
+
+    const sourceName = this.#nodes.get(edge.source)?.name ?? "?";
+    const targetName = this.#nodes.get(edge.target)?.name ?? "?";
+
+    const menu = document.createElement("div");
+    menu.classList.add("mystery-context-menu");
+    menu.style.left = `${x}px`;
+    menu.style.top = `${y}px`;
+
+    const header = document.createElement("div");
+    header.classList.add("mystery-context-header");
+    header.textContent = `${sourceName} → ${targetName}`;
+    menu.appendChild(header);
+
+    const items = [
+      {
+        label: "Edit Connection",
+        icon: "fas fa-pen",
+        action: () => this.#editEdge(edge)
+      },
+      {
+        label: "Delete Connection",
+        icon: "fas fa-trash",
+        action: () => this.#deleteEdge(edge.id)
+      }
+    ];
+
+    for (const item of items) {
+      const btn = document.createElement("button");
+      btn.classList.add("mystery-context-item");
+      btn.innerHTML = `<i class="${item.icon}"></i> ${item.label}`;
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        menu.remove();
+        item.action();
+      });
+      menu.appendChild(btn);
+    }
+
+    this.element.appendChild(menu);
+
+    const closeHandler = (ev) => {
+      if (!menu.contains(ev.target)) {
+        menu.remove();
+        document.removeEventListener("pointerdown", closeHandler);
+      }
+    };
+    setTimeout(() => document.addEventListener("pointerdown", closeHandler), 0);
   }
 
   /* -------------------------------------------- */
