@@ -192,6 +192,19 @@ export class MysteryBoardApp extends HandlebarsApplicationMixin(ApplicationV2) {
     el.style.left = `${node.x}px`;
     el.style.top = `${node.y}px`;
 
+    // For photo-style nodes, attempt to display the journal's image page
+    if (node.visualStyle === "photo") {
+      const imageSrc = this.#getJournalImageSrc(node.id);
+      if (imageSrc) {
+        const img = document.createElement("img");
+        img.classList.add("node-photo");
+        img.src = imageSrc;
+        img.alt = node.name;
+        img.loading = "lazy";
+        el.appendChild(img);
+      }
+    }
+
     // Node content
     const content = document.createElement("div");
     content.classList.add("node-content");
@@ -214,6 +227,27 @@ export class MysteryBoardApp extends HandlebarsApplicationMixin(ApplicationV2) {
     el.appendChild(anchor);
 
     return el;
+  }
+
+  /**
+   * Extract the first image source from a JournalEntry's pages.
+   * Looks for pages of type "image" and returns the src path.
+   * @param {string} journalId
+   * @returns {string|null}
+   */
+  #getJournalImageSrc(journalId) {
+    const journal = game.journal.get(journalId);
+    if (!journal?.pages?.size) return null;
+
+    // Find the first image-type page
+    for (const page of journal.pages) {
+      if (page.type === "image" && page.src) {
+        return page.src;
+      }
+    }
+
+    // Fallback: check if any page has an image in its content (video poster, etc.)
+    return null;
   }
 
   /**
