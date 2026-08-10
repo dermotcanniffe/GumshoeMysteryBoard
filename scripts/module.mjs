@@ -46,15 +46,17 @@ Hooks.once("ready", () => {
 /* -------------------------------------------- */
 
 Hooks.on("getSceneControlButtons", (controls) => {
-  const notesControl = controls.find((c) => c.name === "notes");
+  // V14: controls is a Record<string, SceneControl>, not an array
+  const notesControl = controls.notes;
   if (notesControl) {
-    notesControl.tools.push({
+    notesControl.tools.mysteryBoard = {
       name: "mystery-board",
-      title: game.i18n.localize("GUMSHOE_MYSTERY_BOARD.OpenBoard"),
+      title: "GUMSHOE_MYSTERY_BOARD.OpenBoard",
       icon: "fas fa-project-diagram",
+      order: Object.keys(notesControl.tools).length,
       button: true,
-      onClick: () => _openBoard()
-    });
+      onChange: () => _openBoard()
+    };
   }
 });
 
