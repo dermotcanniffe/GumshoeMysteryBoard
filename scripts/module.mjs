@@ -83,32 +83,44 @@ Hooks.on("updateJournalEntry", (journal, changes, options, userId) => {
 /* -------------------------------------------- */
 
 function _registerSettings() {
-  // Enable Force-Directed Layout
+  // --- Experimental Settings (hidden from main config, shown in submenu) ---
+
+  // Register a settings submenu for experimental features
+  game.settings.registerMenu(MODULE_ID, "experimentalMenu", {
+    name: "Experimental Features",
+    label: "Configure Experimental Features",
+    hint: "Force-directed layout and physics spoiler prevention. These features are experimental and may change.",
+    icon: "fas fa-flask",
+    type: ExperimentalSettingsForm,
+    restricted: true
+  });
+
+  // Enable Force-Directed Layout (hidden from main config)
   game.settings.register(MODULE_ID, "enableForceLayout", {
     name: game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Settings.EnableForceLayout.Name"),
     hint: game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Settings.EnableForceLayout.Hint"),
     scope: "world",
-    config: true,
+    config: false,
     type: Boolean,
-    default: true
+    default: false
   });
 
-  // Render Affinity Weights
+  // Render Affinity Weights (hidden from main config)
   game.settings.register(MODULE_ID, "renderAffinityWeights", {
     name: game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Settings.RenderAffinityWeights.Name"),
     hint: game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Settings.RenderAffinityWeights.Hint"),
     scope: "world",
-    config: true,
+    config: false,
     type: Boolean,
-    default: true
+    default: false
   });
 
-  // Prevent Physics Spoilers
+  // Prevent Physics Spoilers (hidden from main config)
   game.settings.register(MODULE_ID, "preventPhysicsSpoilers", {
     name: game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Settings.PreventPhysicsSpoilers.Name"),
     hint: game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Settings.PreventPhysicsSpoilers.Hint"),
     scope: "world",
-    config: true,
+    config: false,
     type: Boolean,
     default: true
   });
@@ -230,6 +242,36 @@ function _openBoard() {
 function _getActiveBoardApp() {
   if (_boardAppInstance?.rendered) return _boardAppInstance;
   return null;
+}
+
+/* -------------------------------------------- */
+/*  Experimental Settings Form                   */
+/* -------------------------------------------- */
+
+class ExperimentalSettingsForm extends FormApplication {
+  static get defaultOptions() {
+    return foundry.utils.mergeObject(super.defaultOptions, {
+      id: "gumshoe-mystery-board-experimental",
+      title: "Mystery Board — Experimental Features",
+      template: "modules/gumshoe-mystery-board/templates/experimental-settings.hbs",
+      width: 480,
+      closeOnSubmit: true
+    });
+  }
+
+  getData() {
+    return {
+      enableForceLayout: game.settings.get(MODULE_ID, "enableForceLayout"),
+      renderAffinityWeights: game.settings.get(MODULE_ID, "renderAffinityWeights"),
+      preventPhysicsSpoilers: game.settings.get(MODULE_ID, "preventPhysicsSpoilers")
+    };
+  }
+
+  async _updateObject(event, formData) {
+    await game.settings.set(MODULE_ID, "enableForceLayout", formData.enableForceLayout);
+    await game.settings.set(MODULE_ID, "renderAffinityWeights", formData.renderAffinityWeights);
+    await game.settings.set(MODULE_ID, "preventPhysicsSpoilers", formData.preventPhysicsSpoilers);
+  }
 }
 
 export { MODULE_ID };

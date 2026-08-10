@@ -1,0 +1,25 @@
+<form>
+  <p class="notes">These features are experimental and may change in future releases. Enable them to try out force-directed graph layout and automated affinity rendering.</p>
+
+  <div class="form-group">
+    <label for="enableForceLayout">Enable Force-Directed Layout</label>
+    <input type="checkbox" name="enableForceLayout" id="enableForceLayout" {{checked enableForceLayout}} />
+    <p class="hint">Automatically repositions unpinned nodes using spring physics. Connected nodes attract, all nodes repel.</p>
+  </div>
+
+  <div class="form-group">
+    <label for="renderAffinityWeights">Render Affinity Weights</label>
+    <input type="checkbox" name="renderAffinityWeights" id="renderAffinityWeights" {{checked renderAffinityWeights}} />
+    <p class="hint">Edge line width and opacity scale dynamically with computed Jaccard affinity scores.</p>
+  </div>
+
+  <div class="form-group">
+    <label for="preventPhysicsSpoilers">Prevent Physics Spoilers</label>
+    <input type="checkbox" name="preventPhysicsSpoilers" id="preventPhysicsSpoilers" {{checked preventPhysicsSpoilers}} />
+    <p class="hint">Masks force vectors to hidden nodes so players cannot infer connections from node drift. Only relevant if force layout is enabled.</p>
+  </div>
+
+  <footer class="sheet-footer flexrow">
+    <button type="submit"><i class="fas fa-save"></i> Save</button>
+  </footer>
+</form>
