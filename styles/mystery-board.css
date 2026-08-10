@@ -455,6 +455,21 @@
   color: #ffffff;
 }
 
+.mystery-context-header {
+  padding: 4px 10px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
 .mystery-context-item i {
   width: 16px;
   text-align: center;

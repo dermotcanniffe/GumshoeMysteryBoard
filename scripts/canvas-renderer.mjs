@@ -247,6 +247,83 @@ export class CanvasRenderer {
   /* -------------------------------------------- */
 
   /**
+   * Hit-test a click position against all rendered edges.
+   * Returns the edge closest to the click if within tolerance.
+   * @param {number} clickX
+   * @param {number} clickY
+   * @param {Map<string, NodeState>} nodes
+   * @param {EdgeData[]} edges
+   * @param {number} [tolerance=15] - Distance in pixels to count as a hit
+   * @returns {EdgeData|null}
+   */
+  hitTestEdge(clickX, clickY, nodes, edges, tolerance = 15) {
+    let closest = null;
+    let closestDist = tolerance;
+
+    for (const edge of edges) {
+      const sourceNode = nodes.get(edge.source);
+      const targetNode = nodes.get(edge.target);
+      if (!sourceNode || !targetNode) continue;
+
+      const sx = sourceNode.x + 75;
+      const sy = sourceNode.y + 30;
+      const tx = targetNode.x + 75;
+      const ty = targetNode.y + 30;
+
+      // Check distance to the midpoint/control point area (where label sits)
+      const midX = (sx + tx) / 2;
+      const midY = (sy + ty) / 2;
+      const dx = tx - sx;
+      const dy = ty - sy;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 1) continue;
+      const curveOffset = Math.min(dist * 0.05, 20);
+      const cpX = midX + (dy / dist) * curveOffset;
+      const cpY = midY - (dx / dist) * curveOffset;
+
+      // Distance from click to midpoint
+      const d = Math.hypot(clickX - cpX, clickY - cpY);
+      if (d < closestDist) {
+        closestDist = d;
+        closest = edge;
+      }
+
+      // Also check distance to the line itself (point-to-segment)
+      const lineDist = this.#pointToSegmentDist(clickX, clickY, sx, sy, tx, ty);
+      if (lineDist < closestDist) {
+        closestDist = lineDist;
+        closest = edge;
+      }
+    }
+
+    return closest;
+  }
+
+  /**
+   * Compute the distance from a point to a line segment.
+   * @param {number} px
+   * @param {number} py
+   * @param {number} ax
+   * @param {number} ay
+   * @param {number} bx
+   * @param {number} by
+   * @returns {number}
+   */
+  #pointToSegmentDist(px, py, ax, ay, bx, by) {
+    const dx = bx - ax;
+    const dy = by - ay;
+    const lenSq = dx * dx + dy * dy;
+    if (lenSq === 0) return Math.hypot(px - ax, py - ay);
+
+    let t = ((px - ax) * dx + (py - ay) * dy) / lenSq;
+    t = Math.max(0, Math.min(1, t));
+
+    const projX = ax + t * dx;
+    const projY = ay + t * dy;
+    return Math.hypot(px - projX, py - projY);
+  }
+
+  /**
    * Convert a hex color string to an rgba string with given opacity.
    * @param {string} hex - e.g. "#dc143c"
    * @param {number} alpha - 0.0 to 1.0

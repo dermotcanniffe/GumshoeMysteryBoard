@@ -354,6 +354,9 @@ export class MysteryBoardApp extends HandlebarsApplicationMixin(ApplicationV2) {
     // Double-click to open journal
     nodeLayer.addEventListener("dblclick", (e) => this.#onNodeDoubleClick(e));
 
+    // Edge interaction: right-click on canvas to edit/delete edges
+    container.addEventListener("contextmenu", (e) => this.#onCanvasContextMenu(e));
+
     // Resize observer for canvas
     const resizeObserver = new ResizeObserver(() => {
       this.#canvasRenderer?.resize(container.clientWidth, container.clientHeight);
@@ -519,6 +522,120 @@ export class MysteryBoardApp extends HandlebarsApplicationMixin(ApplicationV2) {
       }
     };
     setTimeout(() => document.addEventListener("pointerdown", closeHandler), 0);
+  }
+
+  /* -------------------------------------------- */
+  /*  Edge Context Menu (Edit / Delete)           */
+  /* -------------------------------------------- */
+
+  #onCanvasContextMenu(e) {
+    // Only handle if the click is NOT on a node (nodes have their own context menu)
+    if (e.target.closest(".mystery-node")) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    // Hit-test against edges
+    const edges = EdgeRegistry.getAll();
+    const hitEdge = this.#canvasRenderer?.hitTestEdge(
+      e.clientX, e.clientY, this.#nodes, edges
+    );
+
+    if (!hitEdge) return;
+
+    // Remove any existing context menu
+    this.element?.querySelector(".mystery-context-menu")?.remove();
+
+    const sourceName = this.#nodes.get(hitEdge.source)?.name ?? "?";
+    const targetName = this.#nodes.get(hitEdge.target)?.name ?? "?";
+
+    const menu = document.createElement("div");
+    menu.classList.add("mystery-context-menu");
+    menu.style.left = `${e.clientX}px`;
+    menu.style.top = `${e.clientY}px`;
+
+    // Header showing which edge
+    const header = document.createElement("div");
+    header.classList.add("mystery-context-header");
+    header.textContent = `${sourceName} → ${targetName}`;
+    menu.appendChild(header);
+
+    const items = [
+      {
+        label: "Edit Connection",
+        icon: "fas fa-pen",
+        action: () => this.#editEdge(hitEdge)
+      },
+      {
+        label: "Delete Connection",
+        icon: "fas fa-trash",
+        action: () => this.#deleteEdge(hitEdge.id)
+      }
+    ];
+
+    for (const item of items) {
+      const btn = document.createElement("button");
+      btn.classList.add("mystery-context-item");
+      btn.innerHTML = `<i class="${item.icon}"></i> ${item.label}`;
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        menu.remove();
+        item.action();
+      });
+      menu.appendChild(btn);
+    }
+
+    this.element.appendChild(menu);
+
+    const closeHandler = (ev) => {
+      if (!menu.contains(ev.target)) {
+        menu.remove();
+        document.removeEventListener("pointerdown", closeHandler);
+      }
+    };
+    setTimeout(() => document.addEventListener("pointerdown", closeHandler), 0);
+  }
+
+  async #editEdge(edge) {
+    const content = `<form>
+      <div class="form-group">
+        <label>Relationship Label</label>
+        <input type="text" name="label" value="${edge.label ?? ""}" autofocus />
+      </div>
+      <div class="form-group">
+        <label>Line Color</label>
+        <input type="color" name="color" value="${edge.style?.color ?? "#dc143c"}" />
+      </div>
+      <div class="form-group" style="display:flex;align-items:center;gap:8px;">
+        <input type="checkbox" name="dash" ${edge.style?.dash ? "checked" : ""} />
+        <label>Dashed Line</label>
+      </div>
+    </form>`;
+
+    const result = await Dialog.prompt({
+      title: "Edit Connection",
+      content,
+      callback: (html) => {
+        const form = html[0].querySelector("form");
+        return {
+          label: form.label.value.trim(),
+          color: form.color.value,
+          dash: form.dash.checked
+        };
+      }
+    });
+
+    if (!result) return;
+
+    await EdgeRegistry.update(edge.id, {
+      label: result.label,
+      style: { color: result.color, dash: result.dash }
+    });
+  }
+
+  async #deleteEdge(edgeId) {
+    await EdgeRegistry.delete(edgeId);
+    ui.notifications.info("Connection removed.");
   }
 
   /* -------------------------------------------- */
