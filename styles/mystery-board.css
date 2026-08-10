@@ -45,12 +45,13 @@
 
 .mystery-board-container.theme-chalkboard-dirty {
   background:
-    radial-gradient(ellipse at 20% 80%, rgba(255, 255, 255, 0.06) 0%, transparent 50%),
-    radial-gradient(ellipse at 75% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
-    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.04) 0%, transparent 60%),
-    radial-gradient(ellipse at 10% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 35%),
-    radial-gradient(ellipse at 85% 70%, rgba(255, 255, 255, 0.06) 0%, transparent 45%),
-    radial-gradient(ellipse at 40% 10%, rgba(255, 255, 255, 0.03) 0%, transparent 30%),
+    radial-gradient(ellipse at 20% 80%, rgba(255, 255, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 75% 20%, rgba(255, 255, 255, 0.14) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 10% 30%, rgba(255, 255, 255, 0.10) 0%, transparent 35%),
+    radial-gradient(ellipse at 85% 70%, rgba(255, 255, 255, 0.11) 0%, transparent 45%),
+    radial-gradient(ellipse at 40% 10%, rgba(255, 255, 255, 0.07) 0%, transparent 30%),
+    radial-gradient(ellipse at 60% 90%, rgba(255, 255, 255, 0.09) 0%, transparent 40%),
     linear-gradient(160deg, #2c3e2c 0%, #1a2a1a 50%, #0d1a0d 100%);
   background-color: #1e2d1e;
 }
@@ -74,14 +75,16 @@
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 120px 40px at 15% 25%, rgba(30, 100, 200, 0.07) 0%, transparent 100%),
-    radial-gradient(ellipse 80px 60px at 70% 15%, rgba(200, 30, 30, 0.06) 0%, transparent 100%),
-    radial-gradient(ellipse 150px 30px at 45% 70%, rgba(30, 30, 30, 0.05) 0%, transparent 100%),
-    radial-gradient(ellipse 60px 80px at 80% 60%, rgba(30, 140, 50, 0.06) 0%, transparent 100%),
-    radial-gradient(ellipse 100px 50px at 25% 80%, rgba(30, 100, 200, 0.05) 0%, transparent 100%),
-    radial-gradient(ellipse 90px 35px at 60% 40%, rgba(200, 30, 30, 0.04) 0%, transparent 100%),
-    radial-gradient(ellipse 70px 45px at 35% 45%, rgba(30, 140, 50, 0.05) 0%, transparent 100%),
-    radial-gradient(ellipse 110px 25px at 90% 85%, rgba(30, 30, 30, 0.06) 0%, transparent 100%);
+    radial-gradient(ellipse 180px 50px at 15% 25%, rgba(30, 100, 200, 0.13) 0%, transparent 100%),
+    radial-gradient(ellipse 120px 70px at 70% 15%, rgba(200, 30, 30, 0.11) 0%, transparent 100%),
+    radial-gradient(ellipse 200px 40px at 45% 70%, rgba(30, 30, 30, 0.10) 0%, transparent 100%),
+    radial-gradient(ellipse 90px 100px at 80% 60%, rgba(30, 140, 50, 0.12) 0%, transparent 100%),
+    radial-gradient(ellipse 150px 60px at 25% 80%, rgba(30, 100, 200, 0.09) 0%, transparent 100%),
+    radial-gradient(ellipse 130px 45px at 60% 40%, rgba(200, 30, 30, 0.08) 0%, transparent 100%),
+    radial-gradient(ellipse 100px 55px at 35% 45%, rgba(30, 140, 50, 0.10) 0%, transparent 100%),
+    radial-gradient(ellipse 160px 35px at 90% 85%, rgba(30, 30, 30, 0.11) 0%, transparent 100%),
+    radial-gradient(ellipse 70px 90px at 50% 20%, rgba(30, 100, 200, 0.07) 0%, transparent 100%),
+    radial-gradient(ellipse 140px 40px at 5% 55%, rgba(200, 30, 30, 0.09) 0%, transparent 100%);
 }
 
 /* -------------------------------------------- */
@@ -181,6 +184,7 @@
   pointer-events: all;
   transition: box-shadow 0.2s, transform 0.1s;
   box-sizing: border-box;
+  filter: drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.35));
 }
 
 .mystery-node:active {
