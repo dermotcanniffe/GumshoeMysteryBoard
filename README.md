@@ -37,6 +37,8 @@ Then enable **GUMSHOE Mystery Board** in your world's Module Management.
 1. Select the **Journal Notes** tool group in the left sidebar (bookmark icon)
 2. Click the **Mystery Board** button (graph/network icon) at the bottom of the tool list
 
+![Opening the Board](docs/images/opening_the_board.png)
+
 ### Adding Nodes
 
 Click **Add Node** in the toolbar and select a journal entry from your world. Choose a visual style:
