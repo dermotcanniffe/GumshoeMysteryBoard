@@ -5,8 +5,8 @@
   "version": "1.0.0",
   "compatibility": {
     "minimum": "12",
-    "verified": "12",
-    "maximum": "12"
+    "verified": "14",
+    "maximum": "14"
   },
   "authors": [
     {
@@ -17,7 +17,7 @@
   "relationships": {
     "systems": [
       {
-        "id": "gumshoe",
+        "id": "investigator",
         "type": "system",
         "compatibility": {}
       }
