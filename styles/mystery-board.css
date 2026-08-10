@@ -34,23 +34,7 @@
 /* -------------------------------------------- */
 
 .mystery-board-container.theme-corkboard {
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 19px,
-      rgba(139, 90, 43, 0.08) 19px,
-      rgba(139, 90, 43, 0.08) 20px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 19px,
-      rgba(139, 90, 43, 0.08) 19px,
-      rgba(139, 90, 43, 0.08) 20px
-    ),
-    linear-gradient(135deg, #c4956a 0%, #a67b5b 50%, #8b5a2b 100%);
-  background-color: #b8875a;
+  background: url("../assets/corkboard-texture.jpg") center / cover;
 }
 
 .mystery-board-container.theme-chalkboard {
