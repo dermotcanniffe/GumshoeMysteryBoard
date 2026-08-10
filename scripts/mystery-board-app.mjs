@@ -241,12 +241,18 @@ export class MysteryBoardApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Find the first image-type page
     for (const page of journal.pages) {
-      if (page.type === "image" && page.src) {
-        return page.src;
+      if (page.type === "image") {
+        // V14 stores image src at page.src or page.image.src
+        if (page.src) return page.src;
+        if (page.image?.src) return page.image.src;
       }
     }
 
-    // Fallback: check if any page has an image in its content (video poster, etc.)
+    // Fallback: use the journal's own thumbnail/image if available
+    if (journal.img && journal.img !== "icons/svg/book.svg") {
+      return journal.img;
+    }
+
     return null;
   }
 
@@ -455,38 +461,64 @@ export class MysteryBoardApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const nodeEl = e.target.closest(".mystery-node");
     if (!nodeEl) return;
     e.preventDefault();
+    e.stopPropagation();
 
     const nodeId = nodeEl.dataset.nodeId;
     const node = this.#nodes.get(nodeId);
     if (!node) return;
 
-    const menuItems = [
+    // Remove any existing context menu
+    this.element?.querySelector(".mystery-context-menu")?.remove();
+
+    // Build context menu
+    const menu = document.createElement("div");
+    menu.classList.add("mystery-context-menu");
+    menu.style.left = `${e.clientX}px`;
+    menu.style.top = `${e.clientY}px`;
+
+    const items = [
       {
-        name: node.isPinned
-          ? game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Nodes.Unpin")
-          : game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Nodes.Pin"),
-        icon: node.isPinned ? '<i class="fas fa-thumbtack"></i>' : '<i class="fas fa-map-pin"></i>',
-        callback: () => this.#togglePin(nodeId)
+        label: node.isPinned ? "Unpin Node" : "Pin Node",
+        icon: node.isPinned ? "fas fa-thumbtack" : "fas fa-map-pin",
+        action: () => this.#togglePin(nodeId)
       },
       {
-        name: game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Nodes.Remove"),
-        icon: '<i class="fas fa-trash"></i>',
-        callback: () => this.#removeNode(nodeId)
+        label: "Remove from Board",
+        icon: "fas fa-trash",
+        action: () => this.#removeNode(nodeId)
       }
     ];
 
-    // Private board push option
     if (game.settings.get(MODULE_ID, "boardMode") === "private") {
-      menuItems.push({
-        name: game.i18n.localize("GUMSHOE_MYSTERY_BOARD.Nodes.PushToShared"),
-        icon: '<i class="fas fa-share"></i>',
-        callback: () => this.#pushNodeToShared(nodeId)
+      items.push({
+        label: "Push to Shared Board",
+        icon: "fas fa-share",
+        action: () => this.#pushNodeToShared(nodeId)
       });
     }
 
-    // Use Foundry's context menu
-    const menu = new ContextMenu($(nodeEl), ".node-content", menuItems);
-    menu.render($(nodeEl));
+    for (const item of items) {
+      const btn = document.createElement("button");
+      btn.classList.add("mystery-context-item");
+      btn.innerHTML = `<i class="${item.icon}"></i> ${item.label}`;
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        menu.remove();
+        item.action();
+      });
+      menu.appendChild(btn);
+    }
+
+    this.element.appendChild(menu);
+
+    // Close menu on any outside click
+    const closeHandler = (ev) => {
+      if (!menu.contains(ev.target)) {
+        menu.remove();
+        document.removeEventListener("pointerdown", closeHandler);
+      }
+    };
+    setTimeout(() => document.addEventListener("pointerdown", closeHandler), 0);
   }
 
   /* -------------------------------------------- */
