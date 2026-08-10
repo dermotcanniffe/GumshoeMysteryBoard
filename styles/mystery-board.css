@@ -184,7 +184,7 @@
   pointer-events: all;
   transition: box-shadow 0.2s, transform 0.1s;
   box-sizing: border-box;
-  filter: drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(3px 4px 6px rgba(0, 0, 0, 0.4));
 }
 
 .mystery-node:active {

@@ -158,24 +158,24 @@ export class CanvasRenderer {
    */
   #renderEdgeLabel(ctx, label, x, y, color) {
     ctx.save();
-    ctx.font = "11px 'Signika', sans-serif";
+    ctx.font = "bold 13px 'Signika', sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "bottom";
 
     // Background pill for readability
     const metrics = ctx.measureText(label);
-    const padding = 4;
+    const padding = 6;
     const bgWidth = metrics.width + padding * 2;
-    const bgHeight = 16;
+    const bgHeight = 20;
 
-    ctx.fillStyle = "rgba(0, 0, 0, 0.7)";
+    ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
     ctx.beginPath();
-    ctx.roundRect(x - bgWidth / 2, y - bgHeight - 2, bgWidth, bgHeight, 3);
+    ctx.roundRect(x - bgWidth / 2, y - bgHeight - 2, bgWidth, bgHeight, 4);
     ctx.fill();
 
-    // Label text
-    ctx.fillStyle = color;
-    ctx.fillText(label, x, y - 4);
+    // Label text - white for contrast on the dark pill
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(label, x, y - 5);
     ctx.restore();
   }
 
