@@ -50,11 +50,12 @@ Hooks.on("getSceneControlButtons", (controls) => {
   const notesControl = controls.notes;
   if (notesControl) {
     notesControl.tools.mysteryBoard = {
-      name: "mystery-board",
+      name: "mysteryBoard",
       title: "GUMSHOE_MYSTERY_BOARD.OpenBoard",
       icon: "fas fa-project-diagram",
       order: Object.keys(notesControl.tools).length,
       button: true,
+      visible: true,
       onChange: () => _openBoard()
     };
   }
