@@ -1,0 +1,51 @@
+{
+  "GUMSHOE_MYSTERY_BOARD": {
+    "Title": "Mystery Board",
+    "OpenBoard": "Open Mystery Board",
+    "Settings": {
+      "EnableForceLayout": {
+        "Name": "Enable Force-Directed Layout",
+        "Hint": "Toggle the global force physics engine. When off, node positions are entirely manual."
+      },
+      "RenderAffinityWeights": {
+        "Name": "Render Affinity Weights",
+        "Hint": "When enabled, edge line width and opacity scale dynamically with computed affinity weights."
+      },
+      "PreventPhysicsSpoilers": {
+        "Name": "Prevent Physics Spoilers",
+        "Hint": "When enabled, the physics engine masks force vectors to hidden/undiscovered nodes so players cannot infer connections."
+      },
+      "BoardMode": {
+        "Name": "Board Mode",
+        "Hint": "Choose between a single shared board for all players or individual private boards.",
+        "Choices": {
+          "shared": "Shared Board",
+          "private": "Private Boards"
+        }
+      },
+      "BoardTheme": {
+        "Name": "Board Theme",
+        "Hint": "Visual background theme for the mystery board.",
+        "Choices": {
+          "corkboard": "Corkboard",
+          "chalkboard": "Chalkboard",
+          "whiteboard": "Whiteboard"
+        }
+      }
+    },
+    "EdgeDialog": {
+      "Title": "Create Connection",
+      "Label": "Relationship Label",
+      "Color": "Line Color",
+      "Dashed": "Dashed Line",
+      "Save": "Save Connection",
+      "Cancel": "Cancel"
+    },
+    "Nodes": {
+      "PushToShared": "Push to Shared Board",
+      "Unpin": "Unpin Node",
+      "Pin": "Pin Node",
+      "Remove": "Remove from Board"
+    }
+  }
+}

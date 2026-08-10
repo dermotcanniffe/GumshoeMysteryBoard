@@ -1,0 +1,26 @@
+<div class="mystery-board-container theme-{{theme}}">
+
+  {{!-- Toolbar --}}
+  <div class="mystery-board-toolbar">
+    <button type="button" data-action="addNode" title="Add Clue Node">
+      <i class="fas fa-plus-circle"></i> Add Node
+    </button>
+    <button type="button" data-action="toggleForce" title="Toggle Force Layout">
+      <i class="fas fa-atom"></i> Force Layout
+    </button>
+    <button type="button" data-action="resetLayout" title="Reset Node Positions">
+      <i class="fas fa-redo"></i> Reset Layout
+    </button>
+    {{#if isGM}}
+    <span class="toolbar-separator"></span>
+    <span class="toolbar-label">GM Controls</span>
+    {{/if}}
+  </div>
+
+  {{!-- Canvas Layer (edges/lines rendered here) --}}
+  <canvas id="mystery-board-canvas"></canvas>
+
+  {{!-- Node Layer (HTML div nodes rendered here) --}}
+  <div id="mystery-board-nodes"></div>
+
+</div>

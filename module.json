@@ -1,0 +1,43 @@
+{
+  "id": "gumshoe-mystery-board",
+  "title": "GUMSHOE Mystery Board",
+  "description": "An interactive Mystery Board / Link Chart for the GUMSHOE system. Maps connections between clues, entities, and operations using graph theory mechanics with force-directed layout.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "12",
+    "maximum": "12"
+  },
+  "authors": [
+    {
+      "name": "GUMSHOE Mystery Board Contributors",
+      "url": "https://github.com/lumphammer/gumshoe-fvtt"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "gumshoe",
+        "type": "system",
+        "compatibility": {}
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/module.mjs"
+  ],
+  "styles": [
+    "styles/mystery-board.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "socket": true,
+  "url": "https://github.com/lumphammer/gumshoe-fvtt",
+  "manifest": "https://github.com/DermotCanniffe/GumshoeMysteryBoard/releases/latest/download/module.json",
+  "download": "https://github.com/DermotCanniffe/GumshoeMysteryBoard/releases/latest/download/gumshoe-mystery-board.zip"
+}

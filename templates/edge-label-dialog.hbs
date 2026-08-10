@@ -1,0 +1,46 @@
+<form class="edge-label-form" autocomplete="off">
+
+  {{!-- Connection Header --}}
+  <div class="edge-dialog-header">
+    <span class="edge-node-name">{{sourceName}}</span>
+    <span class="edge-arrow">
+      <span class="edge-preview-line"></span>
+      <i class="fas fa-long-arrow-alt-right"></i>
+    </span>
+    <span class="edge-node-name">{{targetName}}</span>
+  </div>
+
+  {{!-- Affinity Preview --}}
+  <div class="edge-affinity-preview">
+    Computed Affinity: <strong>{{previewAffinity}}%</strong>
+  </div>
+
+  {{!-- Label Input --}}
+  <div class="form-group">
+    <label for="edge-label">{{labels.label}}</label>
+    <input type="text" id="edge-label" name="label" placeholder="e.g. witnessed by, found at, contradicts..." autofocus />
+  </div>
+
+  {{!-- Color Picker --}}
+  <div class="form-group">
+    <label for="edge-color">{{labels.color}}</label>
+    <input type="color" id="edge-color" name="color" value="{{defaultColor}}" />
+  </div>
+
+  {{!-- Dashed Toggle --}}
+  <div class="form-group form-group-inline">
+    <input type="checkbox" id="edge-dash" name="dash" />
+    <label for="edge-dash">{{labels.dashed}}</label>
+  </div>
+
+  {{!-- Buttons --}}
+  <div class="form-group form-buttons">
+    <button type="submit" class="btn-save">
+      <i class="fas fa-link"></i> {{labels.save}}
+    </button>
+    <button type="button" class="btn-cancel" data-action="cancel">
+      <i class="fas fa-times"></i> {{labels.cancel}}
+    </button>
+  </div>
+
+</form>
