@@ -10,8 +10,8 @@
   },
   "authors": [
     {
-      "name": "GUMSHOE Mystery Board Contributors",
-      "url": "https://github.com/lumphammer/gumshoe-fvtt"
+      "name": "Dermot Canniffe",
+      "url": "https://github.com/dermotcanniffe"
     }
   ],
   "relationships": {
@@ -37,7 +37,7 @@
     }
   ],
   "socket": true,
-  "url": "https://github.com/lumphammer/gumshoe-fvtt",
+  "url": "https://github.com/dermotcanniffe/GumshoeMysteryBoard",
   "manifest": "https://github.com/DermotCanniffe/GumshoeMysteryBoard/releases/latest/download/module.json",
   "download": "https://github.com/DermotCanniffe/GumshoeMysteryBoard/releases/latest/download/gumshoe-mystery-board.zip"
 }
