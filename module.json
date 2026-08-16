@@ -1,8 +1,8 @@
 {
   "id": "gumshoe-mystery-board",
   "title": "GUMSHOE Mystery Board",
-  "description": "An interactive Mystery Board / Link Chart for the GUMSHOE system. Maps connections between clues, entities, and operations using graph theory mechanics with force-directed layout.",
-  "version": "1.0.0",
+  "description": "An interactive Mystery Board / Link Chart for any Foundry VTT system. Maps connections between clues, entities, and operations using graph theory mechanics with force-directed layout.",
+  "version": "1.1.0-beta.1",
   "compatibility": {
     "minimum": "12",
     "verified": "14",
@@ -14,15 +14,7 @@
       "url": "https://github.com/dermotcanniffe"
     }
   ],
-  "relationships": {
-    "systems": [
-      {
-        "id": "investigator",
-        "type": "system",
-        "compatibility": {}
-      }
-    ]
-  },
+  "relationships": {},
   "esmodules": [
     "scripts/module.mjs"
   ],
