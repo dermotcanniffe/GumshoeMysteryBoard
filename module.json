@@ -30,6 +30,6 @@
   ],
   "socket": true,
   "url": "https://github.com/dermotcanniffe/GumshoeMysteryBoard",
-  "manifest": "https://github.com/DermotCanniffe/GumshoeMysteryBoard/releases/latest/download/module.json",
-  "download": "https://github.com/DermotCanniffe/GumshoeMysteryBoard/releases/latest/download/gumshoe-mystery-board.zip"
+  "manifest": "https://github.com/DermotCanniffe/GumshoeMysteryBoard/releases/download/v1.1.0-beta.1/module.json",
+  "download": "https://github.com/DermotCanniffe/GumshoeMysteryBoard/releases/download/v1.1.0-beta.1/gumshoe-mystery-board.zip"
 }
